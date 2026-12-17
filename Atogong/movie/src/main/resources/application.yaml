@@ -1,15 +1,11 @@
+# 모든 환경이 함께 쓰는 공통 설정.
+# 환경마다 달라지는 값(DB 주소, 스키마 정책, 비밀키)은 application-local.yml / application-prod.yml로 분리 (10주차)
+# 어느 파일을 읽을지는 실행할 때 SPRING_PROFILES_ACTIVE=local 또는 prod로 정함
 spring:
   application:
     name: movie
-  datasource:
-    url: jdbc:mysql://localhost:3306/umc_movie
-    username: ${DB_USER}
-    password: ${DB_PASSWORD}
   jpa:
-    hibernate:
-      ddl-auto: validate
     open-in-view: false
 
 jwt:
-  secret: ${JWT_SECRET} # 서명에 쓸 비밀키. 코드에 직접 쓰지 않음 (32자 이상)
   access-expiration: ${JWT_ACCESS_EXPIRATION} # 토큰 유효시간(초)
