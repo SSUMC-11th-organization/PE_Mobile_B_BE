@@ -7,10 +7,9 @@ plugins {
 group = 'com.umc'
 version = '0.0.1-SNAPSHOT'
 
-java {
-	toolchain {
-		languageVersion = JavaLanguageVersion.of(25)
-	}
+// EC2 에는 JDK 21 을 설치한다 (워크북). 로컬 JDK 가 21 이상이면 무엇이든 21 용 바이트코드로 빌드된다
+tasks.withType(JavaCompile).configureEach {
+	options.release = 21
 }
 
 repositories {

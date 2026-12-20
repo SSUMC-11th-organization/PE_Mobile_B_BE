@@ -1,0 +1,6 @@
+# 내 컴퓨터용 (SPRING_PROFILES_ACTIVE=local, 기본값)
+spring:
+  datasource:
+    url: jdbc:mysql://localhost:3306/${DB_NAME:umc_movie}
+    username: ${DB_USER:root}
+    password: ${DB_PASSWORD}
